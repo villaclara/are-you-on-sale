@@ -26,10 +26,9 @@ public class RecheckAllProductsJob : IInvocable
 
 	public async Task Invoke()
 	{
-		// TODO Make it better
 		_logger.LogInformation("Invoke from RecheckAllProducts CALL at {datetime}", DateTime.Now);
-		await _trackService.DoPriceCheckAllProductsAsync();
 
+		await _trackService.DoPriceCheckAllProductsAsync();
 		_trackService.ProductChanged -= HandleProductChanged;
 
 		_logger.LogInformation("Invoke from RecheckAllProducts END at {datetime}", DateTime.Now);

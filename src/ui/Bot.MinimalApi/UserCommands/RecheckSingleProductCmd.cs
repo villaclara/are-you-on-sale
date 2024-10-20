@@ -16,7 +16,6 @@ public class RecheckSingleProductCmd(long chatId, Guid pId, int messageId, ITrac
 
 	public async Task<Message> ExecuteMeAsync()
 	{
-		// TODO Make it better. Maybe remove into separate class.
 		trackService.ProductChanged += HandleProductChanged;
 
 		var product = productService.GetProductByIdForUser(pId, ChatId);
@@ -45,8 +44,6 @@ public class RecheckSingleProductCmd(long chatId, Guid pId, int messageId, ITrac
 	private async void HandleProductChanged(object? sender, ProductChangedEventArgs args)
 	{
 		_isPChanged = true;
-
-		//await bot.DeleteMessageAsync(ChatId, messageId);
 
 		var inlineKb = new InlineKeyboardMarkup()
 				.AddButton(InlineKeyboardButton.WithUrl("Web", args.OldProduct.OrinigLink));

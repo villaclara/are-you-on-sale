@@ -14,9 +14,6 @@ public class RemoveAskProductCmd(long chatId, Guid pId, int messageId, TelegramB
 	{
 
 		var inlineKb = new InlineKeyboardMarkup();
-
-
-		// TODO - create Manual price check button
 		inlineKb.AddButton("Restore", ConstantCommands.RSTR_PRODUCT_CMD + " " + pId)
 			.AddNewRow()
 			.AddButton("Back", ConstantCommands.BACK_TO_LIST_EDIT_MSG_W_DEL_CMD + " " + pId);

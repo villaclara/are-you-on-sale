@@ -29,31 +29,5 @@ public class RemoveSureProductCmd(long chatId, Guid pId, int messageId, Telegram
 
 		var cmd1 = new GetSingleProductCmd(ChatId, pId, messageId, productService, bot);
 		return await cmd1.ExecuteMeAsync();
-
-		//var inlineKb = new InlineKeyboardMarkup();
-
-		//if (!result)
-		//{
-		//	inlineKb.AddButton("Back", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD);
-
-		//	return await bot.EditMessageTextAsync(
-		//		chatId: ChatId,
-		//		messageId: messageId,
-		//		text: "Error when deleting.",
-		//		replyMarkup: inlineKb);
-		//}
-
-		//// TODO - Create RESTORE function to restore the product. 
-		//// Means do not fully delete product, but only after returning Back to the List.
-
-		//inlineKb.AddButton("Restore (not working)", "restore")
-		//	.AddNewRow()
-		//	.AddButton("Back", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD);
-
-		//return await bot.EditMessageTextAsync(
-		//	chatId: ChatId,
-		//	messageId: messageId,
-		//	text: "Product deleted.",
-		//	replyMarkup: inlineKb);
 	}
 }
