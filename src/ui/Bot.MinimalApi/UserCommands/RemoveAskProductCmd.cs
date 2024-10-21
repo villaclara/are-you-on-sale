@@ -14,14 +14,14 @@ public class RemoveAskProductCmd(long chatId, Guid pId, int messageId, TelegramB
 	{
 
 		var inlineKb = new InlineKeyboardMarkup();
-		inlineKb.AddButton("Restore", ConstantCommands.RSTR_PRODUCT_CMD + " " + pId)
+		inlineKb.AddButton("Відновити", ConstantCommands.RSTR_PRODUCT_CMD + " " + pId)
 			.AddNewRow()
-			.AddButton("Back", ConstantCommands.BACK_TO_LIST_EDIT_MSG_W_DEL_CMD + " " + pId);
+			.AddButton("Назад", ConstantCommands.BACK_TO_LIST_EDIT_MSG_W_DEL_CMD + " " + pId);
 
 		return await bot.EditMessageTextAsync(
 			chatId: ChatId,
 			messageId: messageId,
-			text: "Product deleted.",
+			text: "Товар видалено.",
 			replyMarkup: inlineKb);
 	}
 }

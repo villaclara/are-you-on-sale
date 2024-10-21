@@ -13,11 +13,6 @@ public class UserCommandFactory(
 {
 	public IUserCommand CreateUserCmdFromMessage(Message message)
 	{
-		//using var scope = sp.CreateScope();
-		//var pService = scope.ServiceProvider.GetRequiredService<IProductService>();
-		//var pBaseService = scope.ServiceProvider.GetRequiredService<IProductBaseService>();
-		//var bot = scope.ServiceProvider.GetRequiredService<TelegramBotClient>();
-
 		if (message.Text!.StartsWith("https"))
 		{
 			message.Text = ConstantCommands.ADD_NEW_PRODUCT_LINK_SENT_CMD + " " + message.Text; // "new https://test.link"

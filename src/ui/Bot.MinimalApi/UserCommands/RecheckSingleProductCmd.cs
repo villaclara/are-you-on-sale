@@ -26,13 +26,13 @@ public class RecheckSingleProductCmd(long chatId, Guid pId, int messageId, ITrac
 			if (!_isPChanged)
 			{
 				var inlineKb = new InlineKeyboardMarkup()
-				.AddButton(InlineKeyboardButton.WithCallbackData("Recheck", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.Id))
-				.AddButton(InlineKeyboardButton.WithCallbackData("Delete", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.Id))
+				.AddButton(InlineKeyboardButton.WithCallbackData("Речек ціни", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.Id))
+				.AddButton(InlineKeyboardButton.WithCallbackData("Видалити", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.Id))
 				.AddNewRow()
-				.AddButton(InlineKeyboardButton.WithCallbackData("Back", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD));
+				.AddButton(InlineKeyboardButton.WithCallbackData("Назад", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD));
 
 				return await bot.EditMessageTextAsync(ChatId, messageId,
-					$"[{DateTime.Now}]" + "\nProduct not chaged.\n\n" + product.ToHtml_ProductFull(), parseMode: Telegram.Bot.Types.Enums.ParseMode.Html,
+					$"[{DateTime.Now}]" + "\nТовар не змінився.\n\n" + product.ToHtml_ProductFull(), parseMode: Telegram.Bot.Types.Enums.ParseMode.Html,
 					replyMarkup: inlineKb);
 			}
 		}
@@ -46,7 +46,7 @@ public class RecheckSingleProductCmd(long chatId, Guid pId, int messageId, ITrac
 		_isPChanged = true;
 
 		var inlineKb = new InlineKeyboardMarkup()
-				.AddButton(InlineKeyboardButton.WithUrl("Web", args.OldProduct.OrinigLink));
+				.AddButton(InlineKeyboardButton.WithUrl("Відкрити в Веб", args.OldProduct.OrinigLink));
 
 		await bot.SendTextMessageAsync(ChatId,
 			args.To_Html_ProductChangedArgsToString(),

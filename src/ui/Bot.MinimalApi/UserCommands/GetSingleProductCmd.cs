@@ -21,19 +21,19 @@ public class GetSingleProductCmd(long chatId, Guid pId, int messageId, IProductS
 
 		if (product == null)
 		{
-			inlineKb.AddButton("Back", ConstantCommands.BACK_TO_LIST_CMD);
+			inlineKb.AddButton("Назад", ConstantCommands.BACK_TO_LIST_CMD);
 			return await bot.EditMessageTextAsync(
 				chatId: ChatId,
 				messageId: messageId,
-				text: "Error when loading product info. Try again",
+				text: "Помилка при завантаженні товару. Спробуй ще раз.",
 				replyMarkup: inlineKb);
 		}
 
 		inlineKb
-			.AddButton(InlineKeyboardButton.WithCallbackData("Recheck", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.Id))
-			.AddButton(InlineKeyboardButton.WithCallbackData("Delete", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.Id))
+			.AddButton(InlineKeyboardButton.WithCallbackData("Речек ціни", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.Id))
+			.AddButton(InlineKeyboardButton.WithCallbackData("Видалити", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.Id))
 			.AddNewRow()
-			.AddButton(InlineKeyboardButton.WithCallbackData("Back", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD));
+			.AddButton(InlineKeyboardButton.WithCallbackData("Назад", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD));
 
 		return await bot.EditMessageTextAsync(
 			chatId: ChatId,

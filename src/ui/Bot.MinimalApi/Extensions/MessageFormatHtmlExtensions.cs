@@ -21,9 +21,9 @@ public static class MessageFormatHtmlExtensions
 		var sb = new StringBuilder();
 		sb.AppendLine(@$"<b>{product.Name}</b>")
 			.AppendLine($@"Поточна ціна: <b>{product.CurrentPrice}</b> грн.")
-			.AppendLine($@"Старт. ціна: <b>{product.OriginPrice}</b> грн.")
-			.AppendLine($@"Ост. перевірка: <b>{product.LastCheckedDate}</b>")
-			.AppendLine($@"Link: {product.OrinigLink}");
+			.AppendLine($@"Стартова ціна: <b>{product.OriginPrice}</b> грн.")
+			.AppendLine($@"Ост. перевірка: <b>{product.LastCheckedDate.ToLocalTime()}</b>")
+			.AppendLine($@"Посилання: {product.OrinigLink}");
 
 		return sb.ToString();
 
@@ -53,18 +53,18 @@ public static class MessageFormatHtmlExtensions
 		string whatChanged = args.WhatFieldChanged switch
 		{
 			WhatProductFieldChanged.CurrentPrice =>
-				@$"Current Price: Old - <b>{args.OldProduct.CurrentPrice}</b> грн. - New - <b>{args.NewProduct!.CurrentPrice}</b> грн.",
+				@$"Поточна ціна: Було - <b>{args.OldProduct.CurrentPrice}</b> грн. -- Стало - <b>{args.NewProduct!.CurrentPrice}</b> грн.",
 			WhatProductFieldChanged.OriginPrice =>
-				@$"Base Price: Old - <b>{args.OldProduct.OriginPrice}</b> гре. - New - <b>{args.NewProduct!.OriginPrice}</b> грн.",
+				@$"Стартова ціна: Було - <b>{args.OldProduct.OriginPrice}</b> гре. -- Стало - <b>{args.NewProduct!.OriginPrice}</b> грн.",
 			WhatProductFieldChanged.All => "All",
 
 			// Handles Error type also.
-			_ => $"Link does not provide to {args.OldProduct.Name} anymore. Please delete it."
+			_ => $"Посилання не веде до {args.OldProduct.Name} більше. Будь ласка, видаль товар."
 		};
 
 		var sb = new StringBuilder();
 		sb.AppendLine($@"[{DateTime.Now}]")
-			.AppendLine($@"Product HAS Changed")
+			.AppendLine($@"Товар ЗМІНЕНО")
 			.AppendLine()
 			.AppendLine($@"<b>{args.OldProduct.Name}</b>")
 			.AppendLine($@"{whatChanged}");

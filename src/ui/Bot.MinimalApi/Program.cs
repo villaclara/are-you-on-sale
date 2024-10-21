@@ -14,8 +14,6 @@ using Telegram.Bot.Types;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -26,14 +24,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(
 builder.Services.AddScoped<IProductBaseService, ProductBaseService>();
 builder.Services.AddScoped<IProductService, ProductService>();
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
-
 builder.Services.AddScoped<ITrackProductService, TrackProductService>();
-
-
-
-//builder.Services.AddSingleton<IBotUpdateHandler, BotUpdateHandler>();
-//builder.Services.AddSingleton<IUserCommandFactory, UserCommandFactory>();
-
 
 builder.Services.AddScoped<IBotUpdateHandler, BotUpdateHandler>();
 builder.Services.AddScoped<IUserCommandFactory, UserCommandFactory>();
@@ -47,7 +38,9 @@ builder.Services.AddHttpClient("tgwebhook").RemoveAllLoggers().AddTypedClient(ht
 builder.Services.AddTransient<RecheckAllProductsJob>();
 //builder.Services.AddScoped<RecheckOneProductJob>();
 
+// Coravel for scheduling price checks.
 builder.Services.AddScheduler();
+
 
 var app = builder.Build();
 
@@ -59,6 +52,7 @@ if (app.Environment.IsDevelopment())
 	app.UseSwaggerUI();
 }
 
+// TODO Enable Https redirection when ready for publish
 //app.UseHttpsRedirection();
 
 

@@ -17,7 +17,7 @@ public class AddProductCmd(long chatId, string message, TelegramBotClient bot, I
 			return await AddProductToUserAsync(message);
 		}
 
-		return await bot.SendTextMessageAsync(ChatId, "Please provide link.");
+		return await bot.SendTextMessageAsync(ChatId, "Надішли посилання на товар.");
 	}
 
 	private async Task<Message> AddProductToUserAsync(string url)
@@ -26,14 +26,14 @@ public class AddProductCmd(long chatId, string message, TelegramBotClient bot, I
 
 		if (product == null)
 		{
-			return await bot.SendTextMessageAsync(ChatId, "Failed to get the link, please provide correct one.");
+			return await bot.SendTextMessageAsync(ChatId, "Помилка при зчитуванні посилання. Спробуй ще раз.");
 		}
 
 		var added = await productService.AddProductToUserAsync(ChatId, product);
 
 		if (added == null)
 		{
-			return await bot.SendTextMessageAsync(ChatId, $"Error when adding product. Try again.");
+			return await bot.SendTextMessageAsync(ChatId, $"Помилка при додаванні товару. Спробуй ще раз.");
 		}
 
 
