@@ -3,6 +3,8 @@
 public class ConstantCommands
 {
 	#region Default Commands.
+
+	public const string START_CMD = @"/start";
 	public const string GET_ALL_PRODUCTS_CMD = @"/getall";
 	public const string ADD_NEW_PRODUCT_CMD = @"/add";
 

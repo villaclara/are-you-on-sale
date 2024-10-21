@@ -18,18 +18,31 @@ public class UserCommandFactory(
 			message.Text = ConstantCommands.ADD_NEW_PRODUCT_LINK_SENT_CMD + " " + message.Text; // "new https://test.link"
 		}
 
+		// Checking if message received is "Додати товар". 
+		// Because Space symbol is used in all other commands and not changing it will return UnknownCmd.
+		// I'm to lazy to change all others, so did this.
+		if (message.Text!.StartsWith("Додати"))
+		{
+			message.Text = "/add";
+		}
+
 		IUserCommand userCMD = message.Text!.Split(" ")[0] switch
 		{
-			// "/add"
-			ConstantCommands.ADD_NEW_PRODUCT_CMD => new AddProductCmd(
+			// "/start"
+			ConstantCommands.START_CMD => new StartCmd(
+				chatId: message.From!.Id,
+				bot),
+
+			// "/add" or "Додати товар" from start menu
+			ConstantCommands.ADD_NEW_PRODUCT_CMD or "Додати товар" => new AddProductCmd(
 				chatId: message.From!.Id,
 				message: message.Text,
 				bot,
 				productBaseService,
 				productService),
 
-			// "/getall"
-			ConstantCommands.GET_ALL_PRODUCTS_CMD => new GetAllProductsCmd(
+			// "/getall" or "Товари" from start menu
+			ConstantCommands.GET_ALL_PRODUCTS_CMD or "Товари" => new GetAllProductsCmd(
 				chatId: message.From!.Id,
 				productService,
 				bot),
