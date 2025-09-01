@@ -26,7 +26,7 @@ public class GetAllProductsCmd(long chatId, IProductService productService, ITel
 			{
 				inlineKb.AddNewRow();
 			}
-			inlineKb.AddButton(InlineKeyboardButton.WithCallbackData($"{index}", ConstantCommands.GET_SINGLE_PRODUCT_CMD + " " + product.Id.ToString()));
+			inlineKb.AddButton(InlineKeyboardButton.WithCallbackData($"{index}", ConstantCommands.GET_SINGLE_PRODUCT_CMD + " " + product.ProductId.ToString()));
 			index++;
 		}
 

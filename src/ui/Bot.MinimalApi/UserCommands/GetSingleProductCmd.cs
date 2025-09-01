@@ -30,8 +30,8 @@ public class GetSingleProductCmd(long chatId, Guid pId, int messageId, IProductS
 		}
 
 		inlineKb
-			.AddButton(InlineKeyboardButton.WithCallbackData("Речек ціни", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.Id))
-			.AddButton(InlineKeyboardButton.WithCallbackData("Видалити", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.Id))
+			.AddButton(InlineKeyboardButton.WithCallbackData("Речек ціни", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.ProductId))
+			.AddButton(InlineKeyboardButton.WithCallbackData("Видалити", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.ProductId))
 			.AddNewRow()
 			.AddButton(InlineKeyboardButton.WithCallbackData("Назад", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD));
 

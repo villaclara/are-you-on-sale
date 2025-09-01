@@ -6,7 +6,7 @@ using Telegram.Bot.Types;
 namespace Bot.MinimalApi.UserCommands;
 
 public class UserCommandFactory(
-	IProductBaseService productBaseService,
+	IBaseProductService productBaseService,
 	IProductService productService,
 	ITrackProductService trackProductService,
 	TelegramBotClient bot) : IUserCommandFactory

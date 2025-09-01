@@ -1,26 +1,33 @@
-﻿using Models.Enums;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Models.Enums;
 
 namespace Models.Entities;
 
-/// <summary>
-/// Represents simple product with base parameters, without assigned to any user.
-/// </summary>
-public class ProductBase
+public record class BaseProduct
 {
+	/// <summary>
+	/// Id.
+	/// </summary>
+	public int Id { get; set; }
+
 	/// <summary>
 	/// Name of the product.
 	/// </summary>
 	public string Name { get; set; } = null!;
 
 	/// <summary>
-	/// Link where project were retrieved.
+	/// Link where product was retrieved.
 	/// </summary>
-	public string OrinigLink { get; set; } = null!;
+	public string OriginLink { get; set; } = null!;
 
 	/// <summary>
-	/// Type of Shop for the product.
+	/// Id of the Shop for product.
 	/// </summary>
-	public OriginType OriginType { get; set; }
+	public int ShopId { get; set; }
 
 	/// <summary>
 	/// Base price for the product.
@@ -31,4 +38,6 @@ public class ProductBase
 	/// Current price for the product in case there is ALREADY a sale.
 	/// </summary>
 	public decimal CurrentPrice { get; set; }
+
+	public Shop Shop { get; set; } = null!;
 }

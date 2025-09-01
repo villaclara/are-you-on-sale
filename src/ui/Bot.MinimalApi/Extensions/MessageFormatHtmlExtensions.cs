@@ -23,7 +23,7 @@ public static class MessageFormatHtmlExtensions
 			.AppendLine($@"Поточна ціна: <b>{product.CurrentPrice}</b> грн.")
 			.AppendLine($@"Стартова ціна: <b>{product.OriginPrice}</b> грн.")
 			.AppendLine($@"Ост. перевірка: <b>{product.LastCheckedDate.ToLocalTime()}</b>")
-			.AppendLine($@"Посилання: {product.OrinigLink}");
+			.AppendLine($@"Посилання: {product.OriginLink}");
 
 		return sb.ToString();
 

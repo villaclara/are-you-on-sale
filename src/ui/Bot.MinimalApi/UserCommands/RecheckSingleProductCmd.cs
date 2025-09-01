@@ -26,8 +26,8 @@ public class RecheckSingleProductCmd(long chatId, Guid pId, int messageId, ITrac
 			if (!_isPChanged)
 			{
 				var inlineKb = new InlineKeyboardMarkup()
-				.AddButton(InlineKeyboardButton.WithCallbackData("Речек ціни", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.Id))
-				.AddButton(InlineKeyboardButton.WithCallbackData("Видалити", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.Id))
+				.AddButton(InlineKeyboardButton.WithCallbackData("Речек ціни", ConstantCommands.CHCK_PRODUCT_CMD + " " + product.ProductId))
+				.AddButton(InlineKeyboardButton.WithCallbackData("Видалити", ConstantCommands.DEL_SINGLE_PRODUCT_CMD + " " + product.ProductId))
 				.AddNewRow()
 				.AddButton(InlineKeyboardButton.WithCallbackData("Назад", ConstantCommands.BACK_TO_LIST_EDIT_MSG_CMD));
 
@@ -46,7 +46,7 @@ public class RecheckSingleProductCmd(long chatId, Guid pId, int messageId, ITrac
 		_isPChanged = true;
 
 		var inlineKb = new InlineKeyboardMarkup()
-				.AddButton(InlineKeyboardButton.WithUrl("Відкрити в Веб", args.OldProduct.OrinigLink));
+				.AddButton(InlineKeyboardButton.WithUrl("Відкрити в Веб", args.OldProduct.OriginLink));
 
 		await bot.SendTextMessageAsync(ChatId,
 			args.To_Html_ProductChangedArgsToString(),

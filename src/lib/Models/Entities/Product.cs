@@ -3,22 +3,17 @@
 /// <summary>
 /// Represents product object with assigned user and additional parameters.
 /// </summary>
-public class Product : ProductBase, ICloneable
+public record class Product : BaseProduct
 {
 	/// <summary>
 	/// Id for db.
 	/// </summary>
-	public Guid Id { get; set; }
+	public Guid ProductId { get; set; }
 
 	/// <summary>
 	/// Represents userId assigned to product (ChatId).
 	/// </summary>
 	public long UserId { get; set; }
-
-	/// <summary>
-	/// Price of product for a time of <see cref="LastCheckedDate"/>.
-	/// </summary>
-	public new decimal CurrentPrice { get; set; }
 
 	/// <summary>
 	/// Difference in percent between <see cref="ProductBase.OriginPrice"/> and <see cref="Product.CurrentPrice"/>.
@@ -34,9 +29,4 @@ public class Product : ProductBase, ICloneable
 	/// Date when the product was created and added to storage.
 	/// </summary>
 	public DateTime CreatedAtDate { get; set; }
-
-	public object Clone()
-	{
-		return MemberwiseClone();
-	}
 }

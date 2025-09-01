@@ -8,10 +8,10 @@ using Models.Enums;
 
 namespace Core.Services;
 
-public class TrackProductService(IProductRepository productRepository, IProductBaseService productBaseService, ILogger<TrackProductService> logger) : ITrackProductService
+public class TrackProductService(IProductRepository productRepository, IBaseProductService productBaseService, ILogger<TrackProductService> logger) : ITrackProductService
 {
 	private readonly IProductRepository _productRepository = productRepository;
-	private readonly IProductBaseService _productBaseService = productBaseService;
+	private readonly IBaseProductService _productBaseService = productBaseService;
 	private readonly ILogger<TrackProductService> _logger = logger;
 
 	public event EventHandler<ProductChangedEventArgs>? ProductChanged;
@@ -28,9 +28,9 @@ public class TrackProductService(IProductRepository productRepository, IProductB
 	public async Task DoPriceCheckForSingleProductAsync(Product product)
 	{
 		// Get ProductBase from the OriginShop
-		var currentBaseProduct = await _productBaseService.GetProductBaseFromOriginAsync(product.OriginType, product.OrinigLink);
+		var currentBaseProduct = await _productBaseService.GetProductBaseFromOriginAsync(1, product.OriginLink);
 
-		var oldProd = (Product)product.Clone();
+		var oldProd = product with { };
 		ProductChangedEventArgs args = new(oldProd, null, WhatProductFieldChanged.None);
 
 		// Fail when retrieving the product from Link.

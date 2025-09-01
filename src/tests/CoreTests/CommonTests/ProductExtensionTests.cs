@@ -12,13 +12,13 @@ public class ProductExtensionTests
 		var product = new Product()
 		{
 			Name = @"SteelSeries Rival 3 USB Black",
-			OrinigLink = "https://some.link.com",
+			OriginLink = "https://some.link.com",
 			OriginPrice = 1699,
 			CurrentPrice = 1699,
 			CreatedAtDate = DateTime.Now.ToUniversalTime(),
-			Id = Guid.NewGuid(),
+			ProductId = Guid.NewGuid(),
 			LastCheckedDate = DateTime.Now.ToUniversalTime(),
-			OriginType = Models.Enums.OriginType.RZ,
+			//OriginType = Models.Enums.OriginType.RZ,
 			SalePercent = 0,
 			UserId = 1
 		};

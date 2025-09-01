@@ -11,14 +11,14 @@ namespace Core.Interfaces;
 /// <summary>
 /// Represents methods for parsing link and creating new <see cref="ProductBase"/> objects.
 /// </summary>
-public interface IProductBaseService
+public interface IBaseProductService
 {
 	/// <summary>
 	/// Try automatically parse origin link without specifying <see cref="OriginType"/>.
 	/// </summary>
 	/// <param name="originUrl">Url to parse.</param>
 	/// <returns><see cref="ProductBase"/> object if success, otherwise null.</returns>
-	Task<ProductBase?> TryGetProductBaseFromAnyOriginAsync(string originUrl);
+	Task<BaseProduct?> TryGetProductBaseFromAnyOriginAsync(string originUrl);
 
 	/// <summary>
 	/// Parse link with specifying the <see cref="OriginType"/> (shop).
@@ -26,5 +26,5 @@ public interface IProductBaseService
 	/// <param name="originType">One of <see cref="OriginType"/> enums.</param>
 	/// <param name="originUrl">Url to parse.</param>
 	/// <returns><see cref="ProductBase"/> object if success, otherwise null.</returns>
-	Task<ProductBase?> GetProductBaseFromOriginAsync(OriginType originType, string originUrl);
+	Task<BaseProduct?> GetProductBaseFromOriginAsync(int i, string originUrl);
 }

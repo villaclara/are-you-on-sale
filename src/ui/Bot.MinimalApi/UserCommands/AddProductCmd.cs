@@ -6,7 +6,7 @@ using Telegram.Bot.Types;
 
 namespace Bot.MinimalApi.UserCommands;
 
-public class AddProductCmd(long chatId, string message, TelegramBotClient bot, IProductBaseService productBaseService, IProductService productService) : IUserCommand
+public class AddProductCmd(long chatId, string message, TelegramBotClient bot, IBaseProductService productBaseService, IProductService productService) : IUserCommand
 {
 
 	public long ChatId => chatId;
@@ -22,7 +22,7 @@ public class AddProductCmd(long chatId, string message, TelegramBotClient bot, I
 
 	private async Task<Message> AddProductToUserAsync(string url)
 	{
-		var product = await productBaseService.GetProductBaseFromOriginAsync(Models.Enums.OriginType.RZ, url);
+		var product = await productBaseService.GetProductBaseFromOriginAsync(1, url);
 
 		if (product == null)
 		{

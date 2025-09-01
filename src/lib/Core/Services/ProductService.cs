@@ -12,17 +12,16 @@ public class ProductService(ITrackProductService trackProductService,
 
 	private readonly IProductRepository _productRepository = productRepository;
 
-	public async Task<Product?> AddProductToUserAsync(long userId, ProductBase product)
+	public async Task<Product?> AddProductToUserAsync(long userId, BaseProduct product)
 	{
 		Log.Information("{@Method} - add product (@product) to userid(@userid)", nameof(AddProductToUserAsync), product, userId);
 		var fullProduct = new Product()
 		{
-			Id = Guid.NewGuid(),
+			ProductId = Guid.NewGuid(),
 			Name = product.Name,
 			OriginPrice = product.OriginPrice,
-			OriginType = product.OriginType,
 			CurrentPrice = product.CurrentPrice,
-			OrinigLink = product.OrinigLink,
+			OriginLink = product.OriginLink,
 			CreatedAtDate = DateTime.Now.ToUniversalTime(),
 			LastCheckedDate = DateTime.Now.ToUniversalTime(),
 			SalePercent = 0,

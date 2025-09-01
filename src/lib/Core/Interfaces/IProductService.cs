@@ -39,7 +39,7 @@ public interface IProductService
 	/// <param name="userId">Id of user to add product.</param>
 	/// <param name="product"><see cref="ProductBase"/> object to add.</param>
 	/// <returns>Task.</returns>
-	Task<Product?> AddProductToUserAsync(long userId, ProductBase product);
+	Task<Product?> AddProductToUserAsync(long userId, BaseProduct product);
 
 	/// <summary>
 	/// Deletes the selected <see cref="Product"/> object from userId.

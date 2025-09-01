@@ -39,7 +39,7 @@ public class RecheckAllProductsJob : IInvocable
 	private async void HandleProductChanged(object? sender, ProductChangedEventArgs args)
 	{
 		var inlineKb = new InlineKeyboardMarkup()
-				.AddButton(InlineKeyboardButton.WithUrl("Web", args.OldProduct.OrinigLink));
+				.AddButton(InlineKeyboardButton.WithUrl("Web", args.OldProduct.OriginLink));
 
 		await _bot.SendTextMessageAsync(args.OldProduct.UserId,
 			args.To_Html_ProductChangedArgsToString(),

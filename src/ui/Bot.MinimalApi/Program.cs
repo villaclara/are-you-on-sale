@@ -18,12 +18,12 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var conString = builder.Configuration.GetConnectionString("Npgsql_ConnecionString");
-builder.Services.AddDbContext<ApplicationDbContext>(
-	options => options.UseNpgsql(conString));
+//builder.Services.AddDbContext<ApplicationDbContext>(
+	//options => options.UseNpgsql(conString));
 
-builder.Services.AddScoped<IProductBaseService, ProductBaseService>();
+builder.Services.AddScoped<IBaseProductService, BaseProductService>();
 builder.Services.AddScoped<IProductService, ProductService>();
-builder.Services.AddScoped<IProductRepository, ProductRepository>();
+//builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ITrackProductService, TrackProductService>();
 
 builder.Services.AddScoped<IBotUpdateHandler, BotUpdateHandler>();

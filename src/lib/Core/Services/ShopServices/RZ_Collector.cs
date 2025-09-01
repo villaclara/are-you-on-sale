@@ -7,7 +7,7 @@ public static class RZ_Collector
 {
 	private static readonly string _rztkApiLinkEmpty = @"https://rozetka.com.ua/api/product-api/v4/goods/get-main?goodsId=";
 
-	public static async Task<ProductBase?> GetProductBaseFromShopAsync(string url)
+	public static async Task<BaseProduct?> GetProductBaseFromShopAsync(string url)
 	{
 		var productId = GetIdFromLink(url);
 
@@ -27,11 +27,10 @@ public static class RZ_Collector
 			int.TryParse(priceCut, out int priceInt);
 			int.TryParse(oldPriceCut, out int old_priceInt);
 
-			return new ProductBase()
+			return new BaseProduct()
 			{
 				Name = titleCut,
-				OrinigLink = url,
-				OriginType = Models.Enums.OriginType.RZ,
+				OriginLink = url,
 				OriginPrice = old_priceInt,
 				CurrentPrice = priceInt
 			};

@@ -35,7 +35,7 @@ public static class ProductExtensions
 		)
 	{
 
-		product.Id = id != default ? id : product.Id;
+		product.ProductId = id != default ? id : product.ProductId;
 
 		product.Name = name ?? product.Name;
 
@@ -47,13 +47,13 @@ public static class ProductExtensions
 
 		product.SalePercent = salePercent != default ? salePercent : product.SalePercent;
 
-		product.OrinigLink = originLink ?? product.OrinigLink;
+		product.OriginLink = originLink ?? product.OriginLink;
 
 		product.CreatedAtDate = createdAt != default ? createdAt : product.CreatedAtDate;
 
 		product.LastCheckedDate = lastCheckedAt != default ? lastCheckedAt : product.LastCheckedDate;
 
-		product.OriginType = originType != OriginType.None ? originType : product.OriginType;
+		//product.OriginType = originType != OriginType.None ? originType : product.OriginType;
 
 		return product;
 	}
